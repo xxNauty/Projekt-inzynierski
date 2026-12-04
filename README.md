@@ -33,16 +33,20 @@
 }
 ```
 
+---
 ## Rangi kont
 ### User
+- ranga tylko do podglądu statystyk (ekran główny), wszystkie zakładki z jego pozycji są wyszarzone
 ### Admin
+- może wszystko
 
+---
 ## Ekrany
 ### 1. Ekran logowania
 - wyśrodkowany formularz logowania z polami `login`, `hasło`, checkboxem `zapamiętaj mnie` oraz przycisk zaloguj się
 - nad formularzem napis `Panel administracyjny serwera` i nazwa serwera (np. `srv_001_hr_01`, nazwa wybierana losowo ze zdefiniowanej listy przy każdym uruchomieniu kontenera)
 
-### 2. Panel główny (dostęp: admin -> pełny, user -> bez możliwości klikania przycisków na panelu sterowania (widzi je jako wyszarzone, po najechaniu na nie widzi napis "brak uprawnień"))
+### 2. Panel główny (dostęp: admin -> pełny, user -> bez możliwości klikania przycisków na panelu sterowania (widzi je jako wyszarzone))
 - panel sterowania
     -> przyciski wyłącz oraz reset
 - statystyki serwera
@@ -56,7 +60,7 @@
 - data ostatniej pełnej kopii zapasowej, jeśli minęło więcej niż 7 dni to zamiast niej napis `Kopia zapasowa wymagana`
 - lista zakładek po lewej stronie
 
-### 3. Zakładka sieciowa (dostęp: admin -> pełny, user -> BRAK)
+### 3. Zakładka sieciowa
 - lista interfejsów sieciowych
     - przy każdym:
         - adres IP
@@ -72,5 +76,8 @@
 
 
 ### 5. Zakładka bazy danych
+- podgląd baz danych
+- możliwość modyfikacji rekordów
+- zawartość losowa, ale powiązana ze sobą(jak serwer ma w nazwie hr to tabele powinny być powiązane z tym działem)
 
 
