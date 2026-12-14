@@ -25,10 +25,10 @@ Przygotowanie kompletnego środowiska deweloperskiego opartego na Dockerze, umo�
 ### Cel
 Utworzenie podstawowej architektury backendu w Pythonie, zapewniającej komunikację HTTP, obsługę bazy danych, konfigurację aplikacji oraz mechanizm migracji schematu.
 ### Zadania
-- [ ] **2.1** Utworzenie aplikacji FastAPI.
-- [ ] **2.2** Przygotowanie konfiguracji aplikacji z wykorzystaniem zmiennych środowiskowych.
-- [ ] **2.3** Konfiguracja SQLAlchemy.
-- [ ] **2.4** Konfiguracja Alembic do migracji bazy danych.
+- [x] **2.1** Utworzenie aplikacji FastAPI.
+- [x] **2.2** Przygotowanie konfiguracji aplikacji z wykorzystaniem zmiennych środowiskowych.
+- [x] **2.3** Konfiguracja SQLAlchemy.
+- [x] **2.4** Konfiguracja Alembic do migracji bazy danych.
 - [ ] **2.5** Przygotowanie podstawowych modeli danych.
 - [ ] **2.6** Przygotowanie mechanizmu obsługi błędów.
 - [ ] **2.7** Utworzenie endpointu `/health`.
