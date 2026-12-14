@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: honeypot-postgres
+    restart: unless-stopped # będzie się sam resetował dopuki nie zostanie wymuszony na nim shutdown
+    environment:
+      POSTGRES_DB: honeypot # TODO
+      POSTGRES_USER: honeypot # TODO
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro 
+# skrypty znajdujące się w folderze `/docker-entrypoint-initdb.d` są automatycznie wykonywane przy pierwszej inicjalizacji pustego katalogu danych
+# jeśli baza została już wcześniej utworzona to dodanie kolejnego skryptu nie spowoduje jego automatycznego wykonania
+    networks:
+      - honeypot-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U honeypot -d honeypot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  
+  backend:
+    build:
+      context: ./backend
+    container_name: honeypot-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy # backend poczeka aż baza danych będzie gotowa
+    ports:
+      - "8000:8000"
+    networks:
+      - honeypot-network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: honeypot-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    networks:
+      - honeypot-network
+
+volumes:
+  postgres_data:
+
+networks:
+  honeypot-network: # dzięki temu kontenery mogą ze sobą dogadać się bez wystawiania portu postgres na zewnątrz
+    driver: bridge

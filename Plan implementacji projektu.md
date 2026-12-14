@@ -2,23 +2,23 @@
 ### Cel
 Przygotowanie kompletnego środowiska deweloperskiego opartego na Dockerze, umożliwiającego niezależne uruchamianie i rozwijanie poszczególnych komponentów aplikacji.
 ### Zadania
-- [ ] **1.1** Utworzenie repozytorium Git.
-- [ ] **1.2** Przygotowanie struktury katalogów projektu.
-- [ ] **1.3** Przygotowanie pliku `docker-compose.yml`.
-- [ ] **1.4** Przygotowanie pliku `.env` do konfiguracji aplikacji.
-- [ ] **1.5** Przygotowanie pliku `.gitignore`.
-- [ ] **1.6** Konfiguracja kontenera PostgreSQL.
-- [ ] **1.7** Konfiguracja kontenera backendu Python.
-- [ ] **1.8** Konfiguracja kontenera frontendu.
-- [ ] **1.9** Utworzenie wspólnej sieci Docker dla kontenerów.
-- [ ] **1.10** Sprawdzenie poprawności uruchamiania całego środowiska.
+- [x] **1.1** Utworzenie repozytorium Git.
+- [x] **1.2** Przygotowanie struktury katalogów projektu.
+- [x] **1.3** Przygotowanie pliku `docker-compose.yml`.
+- [x] **1.4** Przygotowanie pliku `.env` do konfiguracji aplikacji.
+- [x] **1.5** Przygotowanie pliku `.gitignore`.
+- [x] **1.6** Konfiguracja kontenera PostgreSQL.
+- [x] **1.7** Konfiguracja kontenera backendu Python.
+- [x] **1.8** Konfiguracja kontenera frontendu.
+- [x] **1.9** Utworzenie wspólnej sieci Docker dla kontenerów.
+- [x] **1.10** Sprawdzenie poprawności uruchamiania całego środowiska.
 ### Kryteria ukończenia
-- [ ] Wszystkie podstawowe kontenery uruchamiają się za pomocą jednej komendy Docker Compose.
-- [ ] Kontenery mogą komunikować się ze sobą w ramach utworzonej sieci Docker.
-- [ ] Backend może nawiązać połączenie z bazą PostgreSQL.
-- [ ] Konfiguracja aplikacji jest przechowywana w zmiennych środowiskowych.
-- [ ] Repozytorium nie zawiera haseł, tokenów ani innych poufnych danych.
-- [ ] Środowisko można odtworzyć na innym komputerze na podstawie repozytorium i dokumentacji.
+- [x] Wszystkie podstawowe kontenery uruchamiają się za pomocą jednej komendy Docker Compose.
+- [x] Kontenery mogą komunikować się ze sobą w ramach utworzonej sieci Docker.
+- [x] Backend może nawiązać połączenie z bazą PostgreSQL.
+- [x] Konfiguracja aplikacji jest przechowywana w zmiennych środowiskowych.
+- [x] Repozytorium nie zawiera haseł, tokenów ani innych poufnych danych.
+- [x] Środowisko można odtworzyć na innym komputerze na podstawie repozytorium i dokumentacji.
 
 ---
 ## Etap 2. Podstawy backendu
