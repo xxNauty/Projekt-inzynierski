@@ -1,4 +1,23 @@
 # Kontener Dockera symulujący panel sterowania serwerem (Honeypot)
+# Stack Technologiczny
+- Wykresy: Recharts
+- Ikony: Lucide React
+- Walidacja danych: Pydantic
+- ORM: SQLAlchemy
+- Migracje bazy: Alembic
+- Uwierzytelnianie: JWT + Argon2
+- Zadania okresowe: APScheduler
+- Testy backendu: Pytest
+- Testy API: HTTPX
+- Wysyłka e-mail: aiosmtplib
+- Komunikacja RabbitMQ: aio-pika
+# Języki programowania i frameworki
+- Frontend: React + TypeScript
+- Backend: Python (FastAPI)
+- Bazy danych: PostgresSQL
+# Rozkład konenerów
+- 
+
 
 ## Sposób uruchamiania
 - zbiór kontenerów dockera
@@ -20,16 +39,18 @@
 ```json
 {
     "accounts":
-        {
-            "login": "admin",
-            "password": "admin",
-            "role": "user"
-        },
-        {
-            "login": "user123",
-            "password": "qweryy123",
-            "role": "admin"
-        }
+	    [
+	        {
+	            "login": "admin",
+	            "password": "admin",
+	            "role": "user"
+	        },
+	        {
+	            "login": "user123",
+	            "password": "qweryy123",
+	            "role": "admin"
+	        }
+	    ]
 }
 ```
 
@@ -43,9 +64,8 @@
 ---
 ## Ekrany
 ### 1. Ekran logowania
-- wyśrodkowany formularz logowania z polami `login`, `hasło`, checkboxem `zapamiętaj mnie` oraz przycisk zaloguj się
-- nad formularzem napis `Panel administracyjny serwera` i nazwa serwera (np. `srv_001_hr_01`, nazwa wybierana losowo ze zdefiniowanej listy przy każdym uruchomieniu kontenera)
-
+- wyśrodkowany formularz logowania z polami `login`, `hasło` oraz przycisk zaloguj się
+- nad formularzem napis `Panel administracyjny serwera` i nazwa serwera (np. `srv_001_hr_01`)
 ### 2. Panel główny (dostęp: admin -> pełny, user -> bez możliwości klikania przycisków na panelu sterowania (widzi je jako wyszarzone))
 - panel sterowania
     -> przyciski wyłącz oraz reset
@@ -56,10 +76,9 @@
     - statystyki "środowiskowe" -> temperatura cpu (mniej więcej proporcjonalna do obciążenia), prędkość wentylatorów (od 2 do 8 wiatraków, dla każdego z osobna podana wartość), czas od ostatniego resetu
 - okno z informacjami o problemach (90% czasu będzie w nim informacja, że wszystko jest ok, ale czasami może pojawić się błąd ze zdefiniowanej listy)
     - błędy typu: `overheating` (przy temperaturze CPU ponad 80*C przez dłuższy czas), `unexpected power loss` (symulujący błąd powstały przez nagłą utratę zasilania, w losowych momentach)
-- historia logowania -> kto, kiedy, z jakiego adresu IP i w jaki sposób się logował (czy bezpośrednio czy po SSH)
+- historia logowania -> kto, kiedy, z jakiego adresu IP i w jaki sposób się logował (czy bezpośrednio czy po SSH) (ostatnie 3 logowania)
 - data ostatniej pełnej kopii zapasowej, jeśli minęło więcej niż 7 dni to zamiast niej napis `Kopia zapasowa wymagana`
 - lista zakładek po lewej stronie
-
 ### 3. Zakładka sieciowa
 - lista interfejsów sieciowych
     - przy każdym:
@@ -68,13 +87,10 @@
         - maska sieciowa
         - lista portów wystawionych na tym adresie
             - przy każdym z portów informacja o jego statusie (kod HTTP zwracany przez niego)
-
 ### 4. Zakładka Docker
 - lista kontenerów na serwerze z podziałem na działające i wyłączone
 - możliwość włączania i wyłączania konenerów z poziomu tej zakładki (TYLKO ADMIN)
 - kliknięcie w informacje o kontenerze działającym przenosi do strony którą on wystawia (o ile jakąś wystawia)
-
-
 ### 5. Zakładka bazy danych
 - podgląd baz danych
 - możliwość modyfikacji rekordów
