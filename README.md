@@ -1,5 +1,5 @@
 # Kontener Dockera symulujący panel sterowania serwerem (Honeypot)
-# Stack Technologiczny
+## Stack Technologiczny
 - Wykresy: Recharts
 - Ikony: Lucide React
 - Walidacja danych: Pydantic
@@ -11,12 +11,19 @@
 - Testy API: HTTPX
 - Wysyłka e-mail: aiosmtplib
 - Komunikacja RabbitMQ: aio-pika
-# Języki programowania i frameworki
+## Języki programowania i frameworki
 - Frontend: React + TypeScript
 - Backend: Python (FastAPI)
 - Bazy danych: PostgresSQL
-# Rozkład konenerów
-- 
+## Rozkład konenerów
+- backend
+- frontend
+- simulator (Generowanie parametrów serwera)
+- event-engine (Obsługa zdarzeń i reguł alarmowania)
+- notification-worker (Wysyłanie powiadomień o zdarzeniu)
+- postgres
+- rabbitmq
+- redis
 
 
 ## Sposób uruchamiania
