@@ -29,9 +29,9 @@ Utworzenie podstawowej architektury backendu w Pythonie, zapewniającej komunika
 - [x] **2.2** Przygotowanie konfiguracji aplikacji z wykorzystaniem zmiennych środowiskowych.
 - [x] **2.3** Konfiguracja SQLAlchemy.
 - [x] **2.4** Konfiguracja Alembic do migracji bazy danych.
-- [ ] **2.5** Przygotowanie podstawowych modeli danych.
-- [ ] **2.6** Przygotowanie mechanizmu obsługi błędów.
-- [ ] **2.7** Utworzenie endpointu `/health`.
+- [x] **2.5** Przygotowanie podstawowych modeli danych.
+- [x] **2.6** Przygotowanie mechanizmu obsługi błędów.
+- [x] **2.7** Utworzenie endpointu `/health`.
 - [ ] **2.8** Konfiguracja dokumentacji API (Swagger / OpenAPI).
 ### Kryteria ukończenia
 - [ ] Backend uruchamia się poprawnie w kontenerze Docker.
