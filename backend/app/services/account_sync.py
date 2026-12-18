@@ -1,0 +1,65 @@
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from app.core.accounts_config import load_accounts
+from app.core.security import hash_password
+from app.models.user import User
+from datetime import datetime
+
+def synchronize_accounts(db: Session) -> dict:
+    accounts = load_accounts()
+
+    created = 0
+    updated = 0
+    unchanged = 0
+
+    try:
+        for account in accounts:
+            result = db.execute(
+                select(User).where(
+                    User.username == account.username
+                )
+            )
+
+            user = result.scalar_one_or_none()
+
+            if user is None:
+                user = User(
+                    username=account.username,
+                    email=account.email,
+                    password=hash_password(account.password),
+                    role=account.role,
+                    is_active=account.is_active,
+                    created_at=account.created_at
+                )
+
+                db.add(user)
+                created += 1
+
+            else:
+                changed = False
+
+                if user.role != account.role:
+                    user.role = account.role
+                    changed = True
+
+                if user.is_active != account.is_active:
+                    user.is_active = account.is_active
+                    changed = True
+
+                if changed:
+                    updated += 1
+                else:
+                    unchanged += 1
+
+        db.commit()
+
+    except Exception:
+        db.rollback()
+        raise
+
+    return {
+        "created": created,
+        "updated": updated,
+        "unchanged": unchanged,
+        "total": len(accounts),
+    }

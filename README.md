@@ -104,3 +104,5 @@
 - zawartość losowa, ale powiązana ze sobą(jak serwer ma w nazwie hr to tabele powinny być powiązane z tym działem)
 
 
+# Przypisy
+- [Implementacja hashowania haseł](https://pylandschool.com/en/blog/article/python-bcrypt-passlib/)

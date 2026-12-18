@@ -2,8 +2,13 @@ from datetime import datetime
 from sqlalchemy import String, DateTime
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database import Base
+import enum
+from sqlalchemy import Enum
 
-# !!!!!!!!!!!!!!!!!!!!!!!!!!! TESTOWA KLASA, DO USUNIĘCIA !!!!!!!!!!!!!!!!!
+class UserRole(str, enum.Enum):
+    USER = "user"
+    ADMIN = "admin"
+
 # Żeby usunąć ten model:
 # 1. Usuń ten plik
 # 2. Usuń wpis z __init__.py
@@ -20,7 +25,7 @@ class User(Base):
     )
 
     username: Mapped[str] = mapped_column(
-        String(50),
+        String(255),
         unique=True,
         nullable=False
     )
@@ -38,10 +43,10 @@ class User(Base):
         nullable = False
     )
 
-    role: Mapped[str] = mapped_column(
-        String(10),
-        unique = False,
-        nullable = False
+    role: Mapped[UserRole] = mapped_column(
+        Enum(UserRole, name="user_role"),
+        default=UserRole.USER,
+        nullable = False,
     )
 
     is_active: Mapped[bool] = mapped_column(

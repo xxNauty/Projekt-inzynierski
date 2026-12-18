@@ -32,7 +32,7 @@ Utworzenie podstawowej architektury backendu w Pythonie, zapewniającej komunika
 - [x] **2.5** Przygotowanie podstawowych modeli danych.
 - [x] **2.6** Przygotowanie mechanizmu obsługi błędów.
 - [x] **2.7** Utworzenie endpointu `/health`.
-- [ ] **2.8** Konfiguracja dokumentacji API (Swagger / OpenAPI).
+- [x] **2.8** Konfiguracja dokumentacji API (Swagger / OpenAPI).
 ### Kryteria ukończenia
 - [ ] Backend uruchamia się poprawnie w kontenerze Docker.
 - [ ] Endpoint `/health` zwraca prawidłową odpowiedź.
@@ -47,19 +47,19 @@ Utworzenie podstawowej architektury backendu w Pythonie, zapewniającej komunika
 ### Cel
 Implementacja bezpiecznego systemu logowania, zarządzania sesjami oraz kontroli dostępu do funkcjonalności aplikacji na podstawie ról użytkowników.
 ### Zadania
-- [ ] **3.1** Przygotowanie modelu użytkownika.
-- [ ] **3.2** Przygotowanie pliku `accounts.json` z początkowymi kontami.
-- [ ] **3.3** Implementacja hashowania haseł przy użyciu Argon2.
-- [ ] **3.4** Implementacja synchronizacji kont z `accounts.json` do bazy danych.
-- [ ] **3.5** Utworzenie endpointu logowania.
-- [ ] **3.6** Implementacja generowania tokenów JWT.
-- [ ] **3.7** Implementacja odświeżania i unieważniania tokenów.
-- [ ] **3.8** Implementacja systemu ról użytkowników (RBAC).
-- [ ] **3.9** Zabezpieczenie endpointów zgodnie z uprawnieniami użytkownika.
-- [ ] **3.10** Implementacja ograniczenia liczby prób logowania (rate limiting).
-- [ ] **3.11** Implementacja historii logowań.
-- [ ] **3.12** Rejestrowanie adresów IP i metod logowania.
-- [ ] **3.13** Implementacja obsługi sesji użytkownika po stronie backendu.
+- [x] **3.1** Przygotowanie modelu użytkownika.
+- [x] **3.2** Przygotowanie pliku `accounts.json` z początkowymi kontami.
+- [x] **3.3** Implementacja hashowania haseł przy użyciu Argon2.
+- [x] **3.4** Implementacja synchronizacji kont z `accounts.json` do bazy danych.
+- [x] **3.5** Utworzenie endpointu logowania.
+- [x] **3.6** Implementacja generowania tokenów JWT.
+- [x] **3.7** Implementacja odświeżania i unieważniania tokenów.
+- [x] **3.8** Implementacja systemu ról użytkowników (RBAC).
+- [x] **3.9** Zabezpieczenie endpointów zgodnie z uprawnieniami użytkownika.
+- [x] **3.10** Implementacja ograniczenia liczby prób logowania (rate limiting).
+- [x] **3.11** Implementacja historii logowań.
+- [x] **3.12** Rejestrowanie adresów IP i metod logowania.
+- [x] **3.13** Implementacja obsługi sesji użytkownika po stronie backendu.
 ### Kryteria ukończenia
 - [ ] Użytkownik może zalogować się przy użyciu poprawnego loginu i hasła.
 - [ ] Niepoprawne dane logowania powodują odrzucenie próby uwierzytelnienia.

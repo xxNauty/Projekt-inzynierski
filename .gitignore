@@ -1,6 +1,3 @@
-.obsidian
-.vscode/
-
 # pliki .env
 .env
 .env.*
@@ -33,3 +30,8 @@ logs/
 *.md
 !README.md
 !Plan implementacji projektu.md
+
+# inne
+.obsidian
+.vscode/
+backend/accounts.json

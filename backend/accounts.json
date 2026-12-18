@@ -1,0 +1,18 @@
+{
+  "accounts": [
+    {
+      "username": "admin",
+      "email": "admin@test.pl",
+      "password": "CHANGE_ME_ADMIN_PASSWORD",
+      "role": "admin",
+      "is_active": true
+    },
+    {
+      "username": "user",
+      "email": "user@test.pl",
+      "password": "CHANGE_ME_USER_PASSWORD",
+      "role": "user",
+      "is_active": true
+    }
+  ]
+}
