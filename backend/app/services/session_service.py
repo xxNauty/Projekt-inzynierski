@@ -1,16 +1,18 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-
 from app.models.session import SessionModel
-from app.core.security import create_access_token, hash_refresh_token, refresh_token_expiration
+from app.core.security import create_access_token, hash_refresh_token, refresh_token_expiration, create_refresh_token
+from datetime import datetime, timezone
 
 def create_session(db: Session, user_id: int):
-    raw_token = create_access_token()
+    # raw_token = create_access_token()
+    raw_token = create_refresh_token()
 
     session = SessionModel(
         user_id = user_id,
         refresh_token_hash = hash_refresh_token(raw_token),
-        expires_at = refresh_token_expiration()
+        expires_at = refresh_token_expiration(),
+        revoked = False,
     )
 
     db.add(session)
@@ -25,7 +27,8 @@ def find_session(db: Session, raw_token: str):
     session = db.scalar(
         select(SessionModel).where(
             SessionModel.refresh_token_hash == token_hash,
-            SessionModel.revoked.is_(False), 
+            SessionModel.revoked.is_(False),
+            SessionModel.expires_at > datetime.now(timezone.utc)
         )
     )
 

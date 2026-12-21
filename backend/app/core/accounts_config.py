@@ -13,7 +13,7 @@ class AccountConfig(BaseModel):
     password: str = Field(min_length=1)
     role: str
     is_active: bool = True
-    created_at: datetime = datetime.now()
+    created_at: datetime = Field(default_factory=datetime.now)
 
 
 class AccountsConfig(BaseModel):

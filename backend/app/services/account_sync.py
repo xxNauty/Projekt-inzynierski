@@ -2,7 +2,7 @@ from sqlalchemy import select, inspect
 from sqlalchemy.orm import Session
 from app.core.accounts_config import load_accounts
 from app.core.security import hash_password
-from app.models.user import User
+from app.models.user import User, UserRole
 from datetime import datetime
 
 def synchronize_accounts(db: Session) -> dict:
@@ -40,7 +40,7 @@ def synchronize_accounts(db: Session) -> dict:
                     username=account.username,
                     email=account.email,
                     password=hash_password(account.password),
-                    role=account.role,
+                    role=UserRole(account.role),
                     is_active=account.is_active,
                     created_at=account.created_at
                 )
@@ -51,8 +51,10 @@ def synchronize_accounts(db: Session) -> dict:
             else:
                 changed = False
 
-                if user.role != account.role:
-                    user.role = account.role
+                new_role = UserRole(account.role)
+
+                if user.role != new_role:
+                    user.role = new_role
                     changed = True
 
                 if user.is_active != account.is_active:
