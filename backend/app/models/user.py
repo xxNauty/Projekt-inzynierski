@@ -39,7 +39,6 @@ class User(Base):
     # hash bcrypt
     password: Mapped[str] = mapped_column(
         String(255),
-        unique = True,
         nullable = False
     )
 

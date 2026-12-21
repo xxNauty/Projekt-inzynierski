@@ -1,15 +1,14 @@
 from pwdlib import PasswordHash
-import os
 import jwt
 from datetime import datetime, timedelta, timezone
 import hashlib
 import secrets
+from app.core.config import settings
 
-JWT_SECRET_KEY = os.environ["JWT_SECRET_KEY"]
-JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
-ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "15"))
-
-REFRESH_TOKEN_EXPIRE_DAYS = 30
+JWT_SECRET_KEY = settings.JWT_SECRET_KEY
+JWT_ALGORITHM = settings.JWT_ALGORITHM
+ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES
+REFRESH_TOKEN_EXPIRE_DAYS = settings.REFRESH_TOKEN_EXPIRE_DAYS
 
 def create_access_token(user_id: int, role: str) -> tuple[str, int]:
     now = datetime.now(timezone.utc)
@@ -54,8 +53,8 @@ def refresh_token_expiration():
 
 password_hash = PasswordHash.recommended()
 
-def hash_password(password):
+def hash_password(password: str) -> str:
     return password_hash.hash(password)
 
-def verify_password(password, password_hash):
-    return password_hash.verify(password, password_hash)
+def verify_password(password: str, hash_of_password: str) -> bool:
+    return password_hash.verify(password, hash_of_password)

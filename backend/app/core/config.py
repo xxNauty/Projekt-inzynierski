@@ -5,6 +5,10 @@ class Settings(BaseSettings):
     APP_NAME: str = "Server Honeypot"
     APP_ENV: str = "development"
     APP_SECRET_KEY: str
+    JWT_SECRET_KEY: str
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 30
     APP_HOST: str = "0.0.0.0"
     APP_PORT: int = 8000
 

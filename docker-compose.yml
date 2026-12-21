@@ -4,8 +4,8 @@ services:
     container_name: honeypot-postgres
     restart: unless-stopped # będzie się sam resetował dopuki nie zostanie wymuszony na nim shutdown
     environment:
-      POSTGRES_DB: honeypot # TODO
-      POSTGRES_USER: honeypot # TODO
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data

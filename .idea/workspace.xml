@@ -5,18 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f6026568-10ef-4375-afbd-bcec2c6b4c14" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/backend/app/core/rate_limit.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/models/login_history.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/services/login_history.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Plan implementacji projektu.md" beforeDir="false" afterPath="$PROJECT_DIR$/Plan implementacji projektu.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/accounts.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/accounts.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/alembic/versions/33db9fb3a447_dodanie_modelu_uzytkownika.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/alembic/versions/578c2821fd30_zmiana_typu_pola_role_na_enum.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/alembic/versions/75810eb1ffb3_model_sesji.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/alembic/versions/b31c99c663e4_model_sesji_v2.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/core/security.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/security.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/database.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/database.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app/models/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/models/user.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/backend/requirements.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/services/account_sync.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/services/account_sync.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,61 +35,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000038" />
-      <entry key="MS500" value="1.0013738707951472" />
-      <entry key="S2" value="1.3102506095555855" />
-      <entry key="S5" value="2.359333266242296" />
-      <entry key="S10" value="4.020416887537737" />
-      <entry key="S30" value="9.261108979607451" />
-      <entry key="S60" value="13.118338791993523" />
-      <entry key="M2" value="16.108542971570635" />
-      <entry key="M5" value="22.135648287223805" />
-      <entry key="M10" value="38.41958854463943" />
-      <entry key="M15" value="53.643258887738355" />
-      <entry key="M30" value="81.59197790769045" />
-      <entry key="H1" value="104.25443271366812" />
-      <entry key="H2" value="127.57017095691712" />
-      <entry key="H4" value="166.26887069829854" />
-      <entry key="D1" value="265.1757980827567" />
-      <entry key="W1" value="296.21111398207705" />
+      <entry key="MS100" value="1.6902691658062925" />
+      <entry key="MS500" value="4.409343475485916" />
+      <entry key="S2" value="8.993875023409007" />
+      <entry key="S5" value="13.094113822872755" />
+      <entry key="S10" value="16.326587288242532" />
+      <entry key="S30" value="19.730000932074766" />
+      <entry key="S60" value="20.860646589928432" />
+      <entry key="M2" value="21.90091032163678" />
+      <entry key="M5" value="23.785338461963697" />
+      <entry key="M10" value="26.11749999290477" />
+      <entry key="M15" value="29.82982926208472" />
+      <entry key="M30" value="47.52660450559489" />
+      <entry key="H1" value="90.93750546113667" />
+      <entry key="H2" value="158.3147692846378" />
+      <entry key="H4" value="239.0152512799998" />
+      <entry key="D1" value="410.2139858727424" />
+      <entry key="W1" value="463.89650614754123" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.8040519949649045E-94" />
-      <entry key="MS500" value="1.7834043025178124E-19" />
-      <entry key="S2" value="2.055264462757727E-5" />
-      <entry key="S5" value="0.01386270699651495" />
-      <entry key="S10" value="0.14745850652466408" />
-      <entry key="S30" value="0.98935108961369" />
-      <entry key="S60" value="1.6998544091867838" />
-      <entry key="M2" value="2.2564926453742666" />
-      <entry key="M5" value="3.4896968361717966" />
-      <entry key="M10" value="7.83051054201741" />
-      <entry key="M15" value="12.185692624326245" />
-      <entry key="M30" value="20.38768109195108" />
-      <entry key="H1" value="27.053057807900373" />
-      <entry key="H2" value="32.869422091358274" />
-      <entry key="H4" value="40.4678563314499" />
-      <entry key="D1" value="57.784884271945" />
-      <entry key="W1" value="63.02762226166384" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="2.3271043792470443E-202" />
+      <entry key="S10" value="2.1481273834956262E-101" />
+      <entry key="S30" value="4.408485341372047E-34" />
+      <entry key="S60" value="2.969599407009579E-17" />
+      <entry key="M2" value="7.82084632406928E-9" />
+      <entry key="M5" value="0.0010484147013404153" />
+      <entry key="M10" value="0.06542275233908461" />
+      <entry key="M15" value="0.2823850826590474" />
+      <entry key="M30" value="1.720007432006406" />
+      <entry key="H1" value="6.879280299707973" />
+      <entry key="H2" value="16.947717270353248" />
+      <entry key="H4" value="30.296020481632446" />
+      <entry key="D1" value="59.269379326712354" />
+      <entry key="W1" value="68.30365023615624" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9012504626108327" />
-      <entry key="MS500" value="0.9806370207139066" />
-      <entry key="S2" value="1.2564130568422804" />
-      <entry key="S5" value="2.2504264986042712" />
-      <entry key="S10" value="4.01807538072465" />
-      <entry key="S30" value="10.108046989540725" />
-      <entry key="S60" value="14.71365745717169" />
-      <entry key="M2" value="18.29999188876186" />
-      <entry key="M5" value="25.58786756464295" />
-      <entry key="M10" value="46.21316923130071" />
-      <entry key="M15" value="65.79242543462664" />
-      <entry key="M30" value="101.95020174430535" />
-      <entry key="H1" value="131.28817604744853" />
-      <entry key="H2" value="160.42775345253003" />
-      <entry key="H4" value="206.72918971488048" />
-      <entry key="D1" value="322.95877346953506" />
-      <entry key="W1" value="359.23843480483595" />
+      <entry key="MS100" value="1.6440486665799272" />
+      <entry key="MS500" value="4.384960500768364" />
+      <entry key="S2" value="8.98121132405798" />
+      <entry key="S5" value="13.086285366557421" />
+      <entry key="S10" value="16.32151710667227" />
+      <entry key="S30" value="19.72789829560544" />
+      <entry key="S60" value="20.859527329715597" />
+      <entry key="M2" value="21.90032340728437" />
+      <entry key="M5" value="23.786123553264567" />
+      <entry key="M10" value="26.182490449701092" />
+      <entry key="M15" value="30.111332127130236" />
+      <entry key="M30" value="49.24430562900428" />
+      <entry key="H1" value="97.81216173336836" />
+      <entry key="H2" value="175.25664327248057" />
+      <entry key="H4" value="269.3058278135684" />
+      <entry key="D1" value="469.48145934536655" />
+      <entry key="W1" value="532.1998377784306" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -103,23 +103,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "master",
-    "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "I:/Studia/Semestr 7/Projekt inżynierski",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;I:/Studia/Semestr 7/Projekt inżynierski&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
