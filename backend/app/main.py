@@ -1,16 +1,17 @@
-from fastapi import FastAPI, Depends, HTTPException
-from sqlalchemy import text
-from sqlalchemy.orm import Session
-from app.core.exceptions import general_exception_handler
-from app.database import engine, SessionLocal
 from contextlib import asynccontextmanager
-from app.services.account_sync import synchronize_accounts
+from fastapi import FastAPI, Depends, HTTPException
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
-from app.api.routes.auth import router as auth_router
-from app.core.rate_limit import limiter
+from sqlalchemy import text
+from sqlalchemy.orm import Session
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+
+from app.api.routes.auth import router as auth_router
+from app.core.exceptions import general_exception_handler
+from app.core.rate_limit import limiter
+from app.database import engine, SessionLocal
+from app.services.account_sync import synchronize_accounts
 
 async def lifespan(application: FastAPI):
     db = SessionLocal()

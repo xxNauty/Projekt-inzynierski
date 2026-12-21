@@ -1,12 +1,14 @@
-from datetime import datetime, timezone
 import jwt
+
+from datetime import datetime, timezone
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
-from app.database import get_db
-from app.models.user import User
-from app.models.session import SessionModel
+
 from app.core.security import decode_access_token
+from app.database import get_db
+from app.models.session import SessionModel
+from app.models.user import User
 
 bearer_scheme = HTTPBearer()
 

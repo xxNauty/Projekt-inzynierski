@@ -1,9 +1,10 @@
+from datetime import datetime
 from sqlalchemy import select, inspect
 from sqlalchemy.orm import Session
+
 from app.core.accounts_config import load_accounts
 from app.core.security import hash_password
 from app.models.user import User, UserRole
-from datetime import datetime
 
 def synchronize_accounts(db: Session) -> dict:
     accounts = load_accounts()

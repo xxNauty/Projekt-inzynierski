@@ -2,16 +2,17 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status, Cookie, Response, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.database import get_db
-from app.models.user import User
-from app.models.session import SessionModel
-from app.schemas.auth import LoginRequest
-from app.core.security import verify_password, create_access_token
+
+from app.core.dependencies import get_current_user
 from app.core.config import settings
 from app.core.rate_limit import limiter
-from app.core.dependencies import get_current_user
-from app.services.session_service import create_session, find_session, revoke_session
+from app.core.security import verify_password, create_access_token
+from app.database import get_db
+from app.models.session import SessionModel
+from app.models.user import User
+from app.schemas.auth import LoginRequest
 from app.services.login_history import record_login
+from app.services.session_service import create_session, find_session, revoke_session
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 

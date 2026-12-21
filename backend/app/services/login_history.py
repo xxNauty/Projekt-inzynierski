@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+
 from app.models.login_history import LoginHistory
 
 def record_login(

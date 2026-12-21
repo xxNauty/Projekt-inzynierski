@@ -1,7 +1,8 @@
 import json
+
+from datetime import datetime
 from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field
-from datetime import datetime
 
 ACCOUNTS_FILE = (Path(__file__).resolve().parents[2] / "accounts.json")
 

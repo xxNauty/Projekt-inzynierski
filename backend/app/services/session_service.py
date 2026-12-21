@@ -1,8 +1,9 @@
+from datetime import datetime, timezone
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.models.session import SessionModel
+
 from app.core.security import create_access_token, hash_refresh_token, refresh_token_expiration, create_refresh_token
-from datetime import datetime, timezone
+from app.models.session import SessionModel
 
 def create_session(db: Session, user_id: int):
     # raw_token = create_access_token()

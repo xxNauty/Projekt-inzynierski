@@ -1,9 +1,11 @@
+import enum
+
 from datetime import datetime
+from sqlalchemy import Enum
 from sqlalchemy import String, DateTime
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.database import Base
-import enum
-from sqlalchemy import Enum
 
 class UserRole(str, enum.Enum):
     USER = "user"
